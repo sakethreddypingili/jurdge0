@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MV Designer Studios — Occasion Wear Lookbook 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --canvas:    #FAFAF8;
+    --burgundy:  #501321;
+    --gold:      #A28045;
+    --ink-1:     #1A1717;
+    --ink-2:     #5A5452;
+    --ink-3:     #9E9690;
+    --hairline:  #D8D2CC;
+  }
+
+  /* ─── SCREEN LAYOUT ─── */
+  body {
+    background: #111;
+    font-family: 'Jost', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    padding: 48px 32px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 56px;
+    color: var(--ink-1);
+  }
+
+  body > header {
+    text-align: center;
+    color: #ccc;
+  }
+  body > header h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    font-weight: 400;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: #e8ddd0;
+    margin-bottom: 4px;
+  }
+  body > header p {
+    font-size: 0.72rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #555;
+  }
+
+  /* ─── LOOKBOOK PAGE ─── */
+  /* A4 portrait: 210×297 mm ratio = 1:1.414 */
+  .page {
+    background: var(--canvas);
+    width: 100%;
+    max-width: 760px;
+    aspect-ratio: 1 / 1.414;
+    padding: 44px 48px 36px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    box-shadow: 0 40px 100px rgba(0,0,0,0.6);
+    overflow: hidden;
+  }
+
+  /* Brand signature: single 3px burgundy top bar */
+  .page::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--burgundy);
+  }
+
+  /* ── Masthead ── */
+  .masthead {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding-bottom: 16px;
+    border-bottom: 0.6px solid var(--hairline);
+    margin-bottom: 24px;
+    flex-shrink: 0;
+  }
+  .masthead .brand {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    font-weight: 500;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--burgundy);
+  }
+  .masthead .collection {
+    font-size: 0.58rem;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
+
+  /* ── Content grid: hero | dossier ── */
+  .content {
+    display: grid;
+    grid-template-columns: 58% 42%;
+    gap: 36px;
+    align-items: stretch;
+    flex: 1;
+    min-height: 0;
+  }
+
+  /* Hero image: fills its column completely */
+  .hero {
+    overflow: hidden;
+    background: #F0EBE5;
+    display: flex;
+  }
+  .hero img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+  }
+
+  /* Right dossier */
+  .dossier {
+    display: flex;
+    flex-direction: column;
+    padding-top: 4px;
+    gap: 0;
+  }
+
+  .collection-kicker {
+    font-size: 0.58rem;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+    margin-bottom: 8px;
+  }
+  .dress-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 400;
+    font-size: 1.85rem;
+    line-height: 1.05;
+    color: var(--ink-1);
+    margin-bottom: 10px;
+  }
+  .price-row {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-weight: 400;
+    color: var(--burgundy);
+  }
+  .price-note {
+    font-size: 0.58rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
+  .tagline {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 0.88rem;
+    color: var(--ink-3);
+    letter-spacing: 0.3px;
+    margin-bottom: 14px;
+  }
+  .story {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: var(--ink-2);
+    margin-bottom: 20px;
+  }
+  .specs {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding-top: 16px;
+    border-top: 0.6px solid var(--hairline);
+  }
+  .spec-row { display: flex; flex-direction: column; gap: 2px; }
+  .spec-label {
+    font-size: 0.55rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    font-weight: 500;
+  }
+  .spec-value {
+    font-size: 0.74rem;
+    font-weight: 400;
+    color: var(--ink-1);
+    line-height: 1.4;
+  }
+
+  /* ── Detail strip ── */
+  .details {
+    padding-top: 16px;
+    margin-top: 20px;
+    border-top: 0.6px solid var(--hairline);
+    flex-shrink: 0;
+  }
+  .details-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 10px;
+  }
+  .details-head .heading {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 0.85rem;
+    color: var(--ink-2);
+  }
+  .details-head .subtag {
+    font-size: 0.55rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+  }
+  .detail-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+  .detail-shot { display: flex; flex-direction: column; gap: 6px; }
+  .detail-shot .img-box {
+    width: 100%;
+    height: 110px;
+    overflow: hidden;
+    background: #EEE8E2;
+  }
+  .detail-shot .img-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+  }
+  .detail-shot .cap {
+    font-size: 0.58rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    font-weight: 400;
+  }
+
+  /* ── Page footer ── */
+  .footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 12px;
+    margin-top: 14px;
+    border-top: 0.6px solid var(--hairline);
+    font-size: 0.57rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    flex-shrink: 0;
+  }
+  .footer strong { color: var(--ink-2); font-weight: 500; }
+
+  /* ─── COVER PAGE ─── */
+  .page.cover {
+    background: var(--burgundy);
+    justify-content: space-between;
+    padding: 56px 52px;
+  }
+  .page.cover::before { background: rgba(255,255,255,0.15); }
+
+  .cover-top { text-align: center; }
+  .cover-brand {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 400;
+    font-size: 1.4rem;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    color: #F8EDE0;
+    margin-bottom: 6px;
+  }
+  .cover-sub {
+    font-size: 0.6rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: rgba(248,237,224,0.5);
+  }
+
+  .cover-hero {
+    flex: 1;
+    margin: 36px 0;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .cover-hero img {
+    height: 100%;
+    width: 100%;
+    object-fit: contain;
+    object-position: center;
+  }
+
+  .cover-bottom { text-align: center; }
+  .cover-collection {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1.25rem;
+    color: #F8EDE0;
+    margin-bottom: 12px;
+  }
+  .cover-tagline {
+    font-size: 0.58rem;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: rgba(248,237,224,0.45);
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>MV Designer Studios</h1>
+  <p>Occasion Wear · Lookbook 2026</p>
+</header>
+
+<!-- ═══════════════════════════════
+     PAGE 1: COVER
+═══════════════════════════════ -->
+<div class="page cover">
+  <div class="cover-top">
+    <div class="cover-brand">MV Designer Studios</div>
+    <div class="cover-sub">Occasion Wear Collection 2026</div>
+  </div>
+
+  <div class="cover-hero">
+    <img src="../../catalog_extracted/crops/p5_hero.jpg" alt="Halter Neck Gown">
+  </div>
+
+  <div class="cover-bottom">
+    <div class="cover-collection">Little Royals · A Collection for Your Princess</div>
+    <div class="cover-tagline">Bespoke · Handcrafted · Couture</div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════
+     PAGE 2: BALLOON FROCK
+═══════════════════════════════ -->
+<div class="page">
+  <div class="masthead">
+    <span class="brand">MV Designer Studios</span>
+    <span class="collection">Occasion Wear · Lookbook 2026</span>
+  </div>
+
+  <div class="content">
+    <div class="hero">
+      <img src="../../catalog_extracted/crops/p2_hero.jpg" alt="Balloon Frock">
+    </div>
+    <div class="dossier">
+      <span class="collection-kicker">Royal Princess Collection</span>
+      <h2 class="dress-name">Balloon Frock</h2>
+      <div class="price-row">
+        <span class="price">₹ 14,950</span>
+        <span class="price-note">Taxes included</span>
+      </div>
+      <p class="tagline">Made for Your Little Royal Princess</p>
+      <p class="story">A grand voluminous silhouette in blush pink — structured, soft and made to make every moment feel royal.</p>
+      <div class="specs">
+        <div class="spec-row">
+          <span class="spec-label">Made for</span>
+          <span class="spec-value">1 to 12 Years (custom tailored)</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-label">Color</span>
+          <span class="spec-value">Blush Pink (custom shades available)</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-label">Ready in</span>
+          <span class="spec-value">5–7 days from order</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="details">
+    <div class="details-head">
+      <span class="heading">Craftsmanship details</span>
+      <span class="subtag">Pure Handwork</span>
+    </div>
+    <div class="detail-row">
+      <div class="detail-shot">
+        <div class="img-box"><img src="../../catalog_extracted/crops/p2_d1.jpg" alt="Detail 1"></div>
+        <span class="cap">Front silhouette</span>
+      </div>
+      <div class="detail-shot">
+        <div class="img-box"><img src="../../catalog_extracted/crops/p2_d2.jpg" alt="Detail 2"></div>
+        <span class="cap">Bodice & layering</span>
+      </div>
+      <div class="detail-shot">
+        <div class="img-box"><img src="../../catalog_extracted/crops/p2_hero.jpg" alt="Detail 3"></div>
+        <span class="cap">Full gown view</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span>WhatsApp: <strong>+91 82974 49988</strong></span>
+    <span><strong>@mvdesignerstudios</strong></span>
+    <span>Worldwide shipping</span>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════
+     PAGE 3: SCOOBA FROCK
+═══════════════════════════════ -->
+<div class="page">
+  <div class="masthead">
+    <span class="brand">MV Designer Studios</span>
+    <span class="collection">Occasion Wear · Lookbook 2026</span>
+  </div>
+
+  <div class="content">
+    <div class="hero">
+      <img src="../../catalog_extracted/crops/p3_hero.jpg" alt="Scooba Frock">
+    </div>
+    <div class="dossier">
+      <span class="collection-kicker">Royal Princess Collection</span>
+      <h2 class="dress-name">Scooba Frock</h2>
+      <div class="price-row">
+        <span class="price">₹ 12,499</span>
+        <span class="price-note">Taxes included</span>
+      </div>
+      <p class="tagline">Pure Angelic Charm</p>
+      <p class="story">Delicate scooba tiers, handcrafted floral appliqués and flutter sleeves — a fairytale silhouette for your little one's most cherished celebrations.</p>
+      <div class="specs">
+        <div class="spec-row">
+          <span class="spec-label">Made for</span>
+          <span class="spec-value">1 to 12 Years (custom tailored)</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-label">Color</span>
+          <span class="spec-value">Blush Pink & White</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-label">Ready in</span>
+          <span class="spec-value">5–7 days from order</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="details">
+    <div class="details-head">
+      <span class="heading">Craftsmanship details</span>
+      <span class="subtag">Floral Appliqué Work</span>
+    </div>
+    <div class="detail-row">
+      <div class="detail-shot">
+        <div class="img-box"><img src="../../catalog_extracted/crops/p3_d1.jpg" alt="Detail 1"></div>
+        <span class="cap">Flutter sleeves</span>
+      </div>
+      <div class="detail-shot">
+        <div class="img-box"><img src="../../catalog_extracted/crops/p3_d2.jpg" alt="Detail 2"></div>
+        <span class="cap">Scooba tiers</span>
+      </div>
+      <div class="detail-shot">
+        <div class="img-box"><img src="../../catalog_extracted/crops/p3_hero.jpg" alt="Detail 3"></div>
+        <span class="cap">Full silhouette</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span>WhatsApp: <strong>+91 82974 49988</strong></span>
+    <span><strong>@mvdesignerstudios</strong></span>
+    <span>Worldwide shipping</span>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════
+     PAGE 4: PINK PETAL FROCK
+═══════════════════════════════ -->
+<div class="page">
+  <div class="masthead">
+    <span class="brand">MV Designer Studios</span>
+    <span class="collection">Occasion Wear · Lookbook 2026</span>
+  </div>
+
+  <div class="content">
+    <div class="hero">
+      <img src="../../catalog_extracted/crops/p4_hero.jpg" alt="Pink Petal Frock">
+    </div>
+    <div class="dossier">
+      <span class="collection-kicker">Royal Princess Collection</span>
+      <h2 class="dress-name">Pink Petal Frock</h2>
+      <div class="price-row">
+        <span class="price">₹ 14,950</span>
+        <span class="price-note">Taxes included</span>
+      </div>
+      <p class="tagline">Elegance in every petal</p>
+      <p class="story">Cascading botanical petal layers in the softest pink and white — crafted for milestone occasions that deserve to be remembered forever.</p>
+      <div class="specs">
+        <div class="spec-row">
+          <span class="spec-label">Made for</span>
+          <span class="spec-value">1 to 12 Years (custom tailored)</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-label">Color</span>
+          <span class="spec-value">Pink & White</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-label">Ready in</span>
+          <span class="spec-value">5–7 days from order</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="details">
+    <div class="details-head">
+      <span class="heading">Craftsmanship details</span>
+      <span class="subtag">Layered Petal Work</span>
+    </div>
+    <div class="detail-row">
+      <div class="detail-shot">
+        <div class="img-box"><img src="../../catalog_extracted/crops/p4_d1.jpg" alt="Detail 1"></div>
+        <span class="cap">Petal layers</span>
+      </div>
+      <div class="detail-shot">
+        <div class="img-box"><img src="../../catalog_extracted/crops/p4_d2.jpg" alt="Detail 2"></div>
+        <span class="cap">Bodice detail</span>
+      </div>
+      <div class="detail-shot">
+        <div class="img-box"><img src="../../catalog_extracted/crops/p4_hero.jpg" alt="Detail 3"></div>
+        <span class="cap">Full silhouette</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span>WhatsApp: <strong>+91 82974 49988</strong></span>
+    <span><strong>@mvdesignerstudios</strong></span>
+    <span>Worldwide shipping</span>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════
+     PAGE 5: HALTER NECK GOWN
+═══════════════════════════════ -->
+<div class="page">
+  <div class="masthead">
+    <span class="brand">MV Designer Studios</span>
+    <span class="collection">Occasion Wear · Lookbook 2026</span>
+  </div>
+
+  <div class="content">
+    <div class="hero">
+      <img src="../../catalog_extracted/crops/p5_hero.jpg" alt="Halter Neck Gown">
+    </div>
+    <div class="dossier">
+      <span class="collection-kicker">Royal Princess Collection</span>
+      <h2 class="dress-name">Halter Neck Gown</h2>
+      <div class="price-row">
+        <span class="price">₹ 15,950</span>
+        <span class="price-note">Taxes included</span>
+      </div>
+      <p class="tagline">Tiny details, timeless elegance</p>
+      <p class="story">Tiered blush-pink ruffles with handcrafted pearl and floral embellishment on the bodice, crowned with a jeweled halter neckline.</p>
+      <div class="specs">
+        <div class="spec-row">
+          <span class="spec-label">Made for</span>
+          <span class="spec-value">1 to 12 Years (custom tailored)</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-label">Color</span>
+          <span class="spec-value">Blush Pink & Half White</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-label">Ready in</span>
+          <span class="spec-value">5–7 days from order</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="details">
+    <div class="details-head">
+      <span class="heading">Craftsmanship details</span>
+      <span class="subtag">Pure Handwork</span>
+    </div>
+    <div class="detail-row">
+      <div class="detail-shot">
+        <div class="img-box"><img src="../../catalog_extracted/crops/p5_d1.jpg" alt="Detail 1"></div>
+        <span class="cap">Jeweled halter neckline</span>
+      </div>
+      <div class="detail-shot">
+        <div class="img-box"><img src="../../catalog_extracted/crops/p5_d2.jpg" alt="Detail 2"></div>
+        <span class="cap">Handcrafted pearl waist</span>
+      </div>
+      <div class="detail-shot">
+        <div class="img-box"><img src="../../catalog_extracted/crops/p5_d3.jpg" alt="Detail 3"></div>
+        <span class="cap">Hand-beaded bodice</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span>WhatsApp: <strong>+91 82974 49988</strong></span>
+    <span><strong>@mvdesignerstudios</strong></span>
+    <span>Worldwide shipping</span>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════
+     PAGE 6: BUTTERFLY GARDEN DRESS
+═══════════════════════════════ -->
+<div class="page">
+  <div class="masthead">
+    <span class="brand">MV Designer Studios</span>
+    <span class="collection">Occasion Wear · Lookbook 2026</span>
+  </div>
+
+  <div class="content">
+    <div class="hero">
+      <img src="../../catalog_extracted/crops/p6_hero.jpg" alt="Butterfly Garden Dress">
+    </div>
+    <div class="dossier">
+      <span class="collection-kicker">Royal Princess Collection</span>
+      <h2 class="dress-name">Butterfly Garden</h2>
+      <div class="price-row">
+        <span class="price">₹ 14,950</span>
+        <span class="price-note">Taxes included</span>
+      </div>
+      <p class="tagline">A little garden of dreams, made to twirl</p>
+      <p class="story">Soft pinkish-lavender layers adorned with handcrafted 3D butterfly motifs — light enough to twirl in, magical enough to remember forever.</p>
+      <div class="specs">
+        <div class="spec-row">
+          <span class="spec-label">Made for</span>
+          <span class="spec-value">1 to 12 Years (custom tailored)</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-label">Color</span>
+          <span class="spec-value">Pinkish Lavender</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-label">Ready in</span>
+          <span class="spec-value">5–7 days from order</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="details">
+    <div class="details-head">
+      <span class="heading">Craftsmanship details</span>
+      <span class="subtag">3D Butterfly Motifs</span>
+    </div>
+    <div class="detail-row">
+      <div class="detail-shot">
+        <div class="img-box"><img src="../../catalog_extracted/crops/p6_d1.jpg" alt="Detail 1"></div>
+        <span class="cap">Butterfly appliqué</span>
+      </div>
+      <div class="detail-shot">
+        <div class="img-box"><img src="../../catalog_extracted/crops/p6_d2.jpg" alt="Detail 2"></div>
+        <span class="cap">Layered skirt</span>
+      </div>
+      <div class="detail-shot">
+        <div class="img-box"><img src="../../catalog_extracted/crops/p6_hero.jpg" alt="Detail 3"></div>
+        <span class="cap">Full silhouette</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span>WhatsApp: <strong>+91 82974 49988</strong></span>
+    <span><strong>@mvdesignerstudios</strong></span>
+    <span>Worldwide shipping</span>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════
+     PAGE 7: BLUSH PEARL GOWN
+═══════════════════════════════ -->
+<div class="page">
+  <div class="masthead">
+    <span class="brand">MV Designer Studios</span>
+    <span class="collection">Occasion Wear · Lookbook 2026</span>
+  </div>
+
+  <div class="content">
+    <div class="hero">
+      <img src="../../catalog_extracted/crops/p7_hero.jpg" alt="Blush Pearl Gown">
+    </div>
+    <div class="dossier">
+      <span class="collection-kicker">Royal Princess Collection</span>
+      <h2 class="dress-name">Blush Pearl Gown</h2>
+      <div class="price-row">
+        <span class="price">₹ 14,950</span>
+        <span class="price-note">Taxes included</span>
+      </div>
+      <p class="tagline">Soft hues, regal finish</p>
+      <p class="story">A warm peach gown with fine hand-embroidered pearl detailing on the bodice — for the little one who deserves the world on her special day.</p>
+      <div class="specs">
+        <div class="spec-row">
+          <span class="spec-label">Made for</span>
+          <span class="spec-value">1 to 12 Years (custom tailored)</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-label">Color</span>
+          <span class="spec-value">Peach Orange</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-label">Ready in</span>
+          <span class="spec-value">5–7 days from order</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="details">
+    <div class="details-head">
+      <span class="heading">Craftsmanship details</span>
+      <span class="subtag">Pearl Embroidery</span>
+    </div>
+    <div class="detail-row">
+      <div class="detail-shot">
+        <div class="img-box"><img src="../../catalog_extracted/crops/p7_d1.jpg" alt="Detail 1"></div>
+        <span class="cap">Pearl bodice</span>
+      </div>
+      <div class="detail-shot">
+        <div class="img-box"><img src="../../catalog_extracted/crops/p7_d2.jpg" alt="Detail 2"></div>
+        <span class="cap">Skirt drape</span>
+      </div>
+      <div class="detail-shot">
+        <div class="img-box"><img src="../../catalog_extracted/crops/p7_hero.jpg" alt="Detail 3"></div>
+        <span class="cap">Full gown view</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span>WhatsApp: <strong>+91 82974 49988</strong></span>
+    <span><strong>@mvdesignerstudios</strong></span>
+    <span>Worldwide shipping</span>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════
+     FINAL PAGE: HOW TO ORDER
+═══════════════════════════════ -->
+<div class="page" style="justify-content: center; align-items: center; text-align: center; gap: 0;">
+  <div class="masthead" style="position: absolute; top: 44px; left: 48px; right: 48px;">
+    <span class="brand">MV Designer Studios</span>
+    <span class="collection">Occasion Wear · Lookbook 2026</span>
+  </div>
+
+  <div style="display: flex; flex-direction: column; align-items: center; gap: 32px; max-width: 380px; margin: 0 auto;">
+    <div>
+      <p style="font-size:0.58rem; letter-spacing:3px; text-transform:uppercase; color:var(--gold); margin-bottom:12px;">How to Order</p>
+      <h2 style="font-family:'Cormorant Garamond',serif; font-weight:400; font-size:2rem; color:var(--ink-1); line-height:1.1; margin-bottom:16px;">Every outfit is made<br>just for your child</h2>
+      <p style="font-family:'Cormorant Garamond',serif; font-style:italic; font-size:0.95rem; color:var(--ink-2); line-height:1.6;">Custom stitched to your child's exact measurements, with hypoallergenic soft lining for sensitive skin.</p>
+    </div>
+
+    <div style="display:flex; flex-direction:column; gap:18px; width:100%; padding-top:24px; border-top:0.6px solid var(--hairline);">
+      <div style="display:flex; gap:16px; align-items:flex-start; text-align:left;">
+        <span style="font-family:'Cormorant Garamond',serif; font-size:1.6rem; color:var(--burgundy); line-height:1; flex-shrink:0; width:28px;">1</span>
+        <div>
+          <p style="font-size:0.65rem; letter-spacing:1.5px; text-transform:uppercase; color:var(--ink-1); font-weight:500; margin-bottom:3px;">Choose your design</p>
+          <p style="font-size:0.72rem; color:var(--ink-2); line-height:1.4;">Screenshot or note the dress name from this lookbook.</p>
+        </div>
+      </div>
+      <div style="display:flex; gap:16px; align-items:flex-start; text-align:left;">
+        <span style="font-family:'Cormorant Garamond',serif; font-size:1.6rem; color:var(--burgundy); line-height:1; flex-shrink:0; width:28px;">2</span>
+        <div>
+          <p style="font-size:0.65rem; letter-spacing:1.5px; text-transform:uppercase; color:var(--ink-1); font-weight:500; margin-bottom:3px;">Share measurements</p>
+          <p style="font-size:0.72rem; color:var(--ink-2); line-height:1.4;">Send your child's age, chest, waist and event date on WhatsApp.</p>
+        </div>
+      </div>
+      <div style="display:flex; gap:16px; align-items:flex-start; text-align:left;">
+        <span style="font-family:'Cormorant Garamond',serif; font-size:1.6rem; color:var(--burgundy); line-height:1; flex-shrink:0; width:28px;">3</span>
+        <div>
+          <p style="font-size:0.65rem; letter-spacing:1.5px; text-transform:uppercase; color:var(--ink-1); font-weight:500; margin-bottom:3px;">We handle the rest</p>
+          <p style="font-size:0.72rem; color:var(--ink-2); line-height:1.4;">Your outfit is ready in 5–7 days. Delivered anywhere in the world.</p>
+        </div>
+      </div>
+    </div>
+
+    <div style="padding-top:24px; border-top:0.6px solid var(--hairline); width:100%;">
+      <p style="font-size:0.58rem; letter-spacing:2px; text-transform:uppercase; color:var(--ink-3); margin-bottom:8px;">Get in touch</p>
+      <p style="font-family:'Cormorant Garamond',serif; font-size:1.1rem; color:var(--burgundy); font-weight:500;">+91 82974 49988</p>
+      <p style="font-size:0.7rem; color:var(--ink-2); margin-top:3px;">@mvdesignerstudios</p>
+    </div>
+  </div>
+
+  <div class="footer" style="position:absolute; bottom:36px; left:48px; right:48px;">
+    <span>WhatsApp: <strong>+91 82974 49988</strong></span>
+    <span><strong>@mvdesignerstudios</strong></span>
+    <span>Worldwide shipping</span>
+  </div>
+</div>
+
+</body>
+</html>

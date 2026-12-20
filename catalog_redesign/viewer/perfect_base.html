@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MV Designer Studios — Lookbook 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Jost', sans-serif;
+    background: #111;
+    color: #111;
+    -webkit-font-smoothing: antialiased;
+    padding: 40px 32px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 32px;
+  }
+
+  /* ── outer labels ── */
+  .stage-label {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    max-width: 1480px;
+    width: 100%;
+  }
+  .stage-label span {
+    font-size: 0.7rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #666;
+    padding-left: 4px;
+  }
+  .stage-label span.good { color: #a28045; }
+
+  /* ── two-up grid ── */
+  .compare {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    max-width: 1480px;
+    width: 100%;
+    align-items: start;
+  }
+
+  /* ── before ── */
+  .before-wrap {
+    aspect-ratio: 1 / 1.414;
+    background: #581825;
+    overflow: hidden;
+  }
+  .before-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+  }
+
+  /* ══════════════════════════════════════════
+     THE LOOKBOOK PAGE
+     A4 proportion · breathe-first approach
+     Inspired by Dior Bébé editorial spreads
+  ══════════════════════════════════════════ */
+  .lookbook {
+    aspect-ratio: 1 / 1.414;
+    background: #FAFAF8;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    padding: 40px 44px;
+    gap: 0;
+    box-shadow: 0 40px 100px rgba(0,0,0,0.55);
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Thin burgundy accent line across very top — the brand's single decorative signature */
+  .lookbook::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: #501321;
+  }
+
+  /* ── A. Masthead: brand left, collection right ── */
+  .masthead {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding-bottom: 20px;
+    border-bottom: 0.6px solid #D8D2CC;
+    margin-bottom: 28px;
+  }
+  .brand {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 400;
+    font-size: 1.15rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: #501321;
+  }
+  .collection-tag {
+    font-size: 0.58rem;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: #9E9690;
+    font-weight: 400;
+  }
+
+  /* ── B. Main content: huge image left, minimal text right ── */
+  .content-zone {
+    display: grid;
+    /* Image takes 58% of width. Right column 42% has lots of white space  */
+    grid-template-columns: 58% 42%;
+    gap: 36px;
+    align-items: stretch;
+    min-height: 0;
+  }
+
+  /* Hero image: unconstrained, bleeds to full column height */
+  .hero-image {
+    display: flex;
+    align-items: stretch;
+    overflow: hidden;
+    background: #F5F0EB;
+  }
+  .hero-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+  }
+
+  /* Right column: title, price, story — then lots of silence */
+  .product-story {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding-top: 6px;
+  }
+
+  .product-upper {
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Dress name: the most important thing on the page after the image */
+  .dress-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 400;
+    font-size: 2.0rem;
+    line-height: 1.05;
+    color: #1A1717;
+    letter-spacing: 0.5px;
+    margin-bottom: 10px;
+  }
+
+  .price-block {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+  .price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.35rem;
+    font-weight: 400;
+    color: #501321;
+  }
+  .price-note {
+    font-size: 0.6rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #B0AAA4;
+  }
+
+  /* Description: short, evocative, spoken like a boutique owner to a valued client */
+  .dress-story {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 0.98rem;
+    line-height: 1.6;
+    color: #5A5452;
+    margin-bottom: 24px;
+  }
+
+  /* Specs: only 3–4, clean, left-aligned, no data-table feel */
+  .specs {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+    padding-top: 18px;
+    border-top: 0.6px solid #D8D2CC;
+    margin-bottom: 24px;
+  }
+  .spec-row {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .spec-label {
+    font-size: 0.58rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #B0AAA4;
+    font-weight: 500;
+  }
+  .spec-value {
+    font-size: 0.78rem;
+    font-weight: 400;
+    color: #1A1717;
+    line-height: 1.4;
+  }
+
+  /* Ordering section: warm, personal, not a button */
+  .ordering {
+    padding-top: 16px;
+    border-top: 0.6px solid #D8D2CC;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .ordering-line1 {
+    font-size: 0.65rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #501321;
+    font-weight: 500;
+  }
+  .ordering-line2 {
+    font-size: 0.72rem;
+    color: #5A5452;
+    line-height: 1.4;
+  }
+  .ordering-contact {
+    font-size: 0.75rem;
+    color: #1A1717;
+    font-weight: 500;
+    margin-top: 2px;
+  }
+
+  /* ── C. Detail photography strip: full width at bottom ── */
+  .detail-strip {
+    margin-top: 28px;
+    padding-top: 18px;
+    border-top: 0.6px solid #D8D2CC;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .strip-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+  .strip-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 0.88rem;
+    color: #5A5452;
+  }
+  .strip-subtag {
+    font-size: 0.58rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #A28045;
+  }
+
+  .detail-photos {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  .detail-photo {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .detail-photo .img-frame {
+    width: 100%;
+    /* Generous height — show the actual embroidery, not a tiny thumbnail */
+    height: 130px;
+    overflow: hidden;
+    background: #F0EBE5;
+  }
+  .detail-photo .img-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+  }
+  .detail-photo .cap {
+    font-size: 0.6rem;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: #B0AAA4;
+    font-weight: 400;
+  }
+
+  /* ── D. Footer ── */
+  .footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 14px;
+    margin-top: 16px;
+    border-top: 0.6px solid #D8D2CC;
+    font-size: 0.58rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #B0AAA4;
+  }
+  .footer span.contact-highlight {
+    color: #5A5452;
+    font-weight: 500;
+  }
+</style>
+</head>
+<body>
+
+<div class="stage-label">
+  <span>Before — Original cluttered collage</span>
+  <span class="good">After — Luxury Couture Lookbook</span>
+</div>
+
+<div class="compare">
+
+  <!-- BEFORE -->
+  <div class="before-wrap">
+    <img src="../../catalog_extracted/stitched/page_5_full.jpg" alt="Original">
+  </div>
+
+  <!-- AFTER: THE REDESIGNED LOOKBOOK PAGE -->
+  <div class="lookbook">
+
+    <!-- A. MASTHEAD -->
+    <div class="masthead">
+      <span class="brand">MV Designer Studios</span>
+      <span class="collection-tag">Occasion Wear · Lookbook 2026</span>
+    </div>
+
+    <!-- B. CONTENT: BIG IMAGE + RESTRAINED TEXT -->
+    <div class="content-zone">
+
+      <div class="hero-image">
+        <img src="../../catalog_extracted/crops_p5/hero.jpg" alt="Halter Neck Gown">
+      </div>
+
+      <div class="product-story">
+        <div class="product-upper">
+          <h2 class="dress-name">Halter Neck<br>Gown</h2>
+
+          <div class="price-block">
+            <span class="price">₹ 15,950</span>
+            <span class="price-note">Taxes included</span>
+          </div>
+
+          <p class="dress-tagline">Tiny details, timeless elegance</p>
+
+          <p class="dress-story">
+            A layered blush ruffle gown with handcrafted pearl work on the bodice and a jeweled halter neckline — made for your little one's most special day.
+          </p>
+
+          <div class="specs">
+            <div class="spec-row">
+              <span class="spec-label">Made For</span>
+              <span class="spec-value">1 Year to 12 Years<br>(all custom tailored)</span>
+            </div>
+            <div class="spec-row">
+              <span class="spec-label">Color</span>
+              <span class="spec-value">Blush Pink & Off White<br>(other shades on request)</span>
+            </div>
+            <div class="spec-row">
+              <span class="spec-label">Ready In</span>
+              <span class="spec-value">5–7 days from order</span>
+            </div>
+          </div>
+        </div>
+
+
+      </div>
+    </div>
+
+    <!-- C. DETAIL PHOTOGRAPHY STRIP -->
+    <div class="detail-strip">
+      <div class="strip-heading">
+        <span class="strip-title">Craftsmanship details</span>
+        <span class="strip-subtag">Pure Handwork</span>
+      </div>
+
+      <div class="detail-photos">
+        <div class="detail-photo">
+          <div class="img-frame">
+            <img src="../../catalog_extracted/crops_p5/d1_sq.jpg" alt="Halter Neckline">
+          </div>
+          <span class="cap">Jeweled halter neckline</span>
+        </div>
+        <div class="detail-photo">
+          <div class="img-frame">
+            <img src="../../catalog_extracted/crops_p5/d2_sq.jpg" alt="Pearl waist">
+          </div>
+          <span class="cap">Handcrafted pearl waist</span>
+        </div>
+        <div class="detail-photo">
+          <div class="img-frame">
+            <img src="../../catalog_extracted/crops_p5/d3_sq.jpg" alt="Bodice">
+          </div>
+          <span class="cap">Hand-beaded bodice</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- D. FOOTER -->
+    <div class="footer">
+      <span>WhatsApp: <span class="contact-highlight">+91 82974 49988</span></span>
+      <span>@mvdesignerstudios</span>
+      <span>Worldwide shipping available</span>
+    </div>
+
+  </div><!-- end .lookbook -->
+
+</div><!-- end .compare -->
+
+</body>
+</html>
